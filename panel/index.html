@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArkBox · 博士个人寻访与泰拉档案</title>
+<link rel="stylesheet" href="panel.css?v=0.4.5">
+</head>
+<body>
+<div class="panel-wrap" id="panel-top">
+  <div class="p-head">
+    <div class="p-title">
+      <svg class="t-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h8l5 5v12h-13z"/><path d="M13.5 3.5v5h5"/><path d="M8.5 11.5h7"/><path d="M8.5 14.5h4.5"/><path d="M18.4 14.9l2.1 1.25v2.5l-2.1 1.25-2.1-1.25v-2.5z"/></svg>
+      ArkBox · 博士个人寻访与泰拉档案
+    </div>
+    <div class="p-head-act">
+      <span class="pill" id="pill-sync"><span class="st"></span>读取中…</span>
+      <button class="btn" id="btn-refresh">刷新数据</button>
+    </div>
+  </div>
+
+  <!-- 未登录 / 凭证失效 -->
+  <div class="login-wrap" id="panel-out" style="display:none">
+    <div class="id-strip-like">
+      <div class="lr1">
+        <svg class="id-seal" viewBox="0 0 48 48"><path d="M24 3l18 10.4v20.8L24 44.6 6 34.2V13.4z" fill="none" stroke="var(--tc)" stroke-width="2.2"/><text x="24" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="var(--tc)">?</text></svg>
+        <div class="id-name" style="color:var(--t3)">博士</div>
+        <div class="id-badges">
+          <span class="badge">官服</span>
+          <span class="badge" id="badge-auth-out" style="color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)">未授权</span>
+        </div>
+      </div>
+      <div class="lr2"><span id="out-note">登录后展示你的寻访档案与泰拉图鉴</span></div>
+    </div>
+
+    <div class="login-card">
+      <div id="py-missing" style="display:none"></div>
+      <div class="login-top" id="login-top">
+        <div class="qr-box" id="qr-box"><span class="qr-wait">正在获取二维码…</span></div>
+        <div style="flex:1;min-width:220px">
+          <div class="ls-title">森空岛扫码登录</div>
+          <div class="ls-item now"><span class="dot">1</span>打开森空岛 App → 我的 → 扫一扫</div>
+          <div class="ls-item"><span class="dot">2</span>对准左图二维码</div>
+          <div class="ls-item"><span class="dot">3</span>手机点「确认登录」</div>
+          <div class="ls-status" id="ls-status"><span class="pulse"></span><span id="ls-text">准备中…</span> <span class="mono" id="qr-ttl"></span></div>
+          <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="btn-retry">重新生成二维码</button>
+            <button class="btn" id="btn-cancel">取消</button>
+          </div>
+        </div>
+      </div>
+      <div class="login-note">二维码只含一次性登录令牌，不含任何凭证；凭证只保存在本机（仅本人可读取），等同账号钥匙请勿分享。仅国服官服账号。也可以在对话中直接说「arkbox 登录」。</div>
+    </div>
+  </div>
+
+  <!-- 已登录：单页档案 -->
+  <div class="panel-col" id="panel-in" style="display:none">
+    <div class="doc">
+      <div class="doc-seal">ARKBOX<br>ARCHIVE<br><span id="seal-date">—</span></div>
+      <div class="kicker">ARKBOX // GACHA REPORT</div>
+      <div class="mast">
+        <div class="mast-t">寻访档案 / 欧非鉴定</div>
+        <div class="mast-no mono" id="doc-no">FILE NO. R-—</div>
+      </div>
+      <div class="dr">
+        <svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 3l18 10.4v20.8L24 44.6 6 34.2V13.4z" fill="none" stroke="var(--arkblue)" stroke-width="2.4"/><text x="24" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="var(--arkblue)">博</text></svg>
+        <b id="id-name">博士</b>
+        <span class="dr-tenure" id="id-tenure"></span>
+        <span class="dr-box" id="id-coverage">档案读取中…</span>
+        <span class="gap-chip" id="gap-chip" style="display:none"></span>
+        <button class="txtlink" onclick="switchAccount()" title="用森空岛 App 扫码切换账号">切换账号</button>
+      </div>
+      <div id="ov-verdict-body"></div>
+      <button class="card-foot" aria-expanded="false" onclick="toggleFoot(this)">
+        <span>统计口径 · 首段证据说明</span>
+        <svg class="fx" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="card-foot-detail" id="ov-foot-detail"></div>
+    </div>
+
+    <div class="sec-h"><b>卡池分析</b><span>一行 = 一池节奏 · 金快 青中 红慢 · 尾纹 = 当前垫抽</span></div>
+    <div id="pool-list" class="pool-grid"></div>
+    <div class="earlier" id="pool-earlier" style="display:none"></div>
+
+    <div class="sec-h"><b>泰拉档案</b><span id="terra-cap">六星持有 · 点地区查看干员</span></div>
+    <div class="terra-card">
+      <div class="tline"><span class="big" id="terra-big">—</span><span id="terra-sub"></span></div>
+      <div class="tchips" id="terra-chips"></div>
+      <div class="tnear" id="terra-near"></div>
+      <div class="map-wrap">
+        <div class="map-toolbar"><span class="mt-t">泰拉地图</span><span>点地图或地区查看干员 · 可缩放平移</span></div>
+        <div class="map-holder" id="map-holder"><div id="terra-map-mount"><span style="font-size:12px;color:var(--t3)">地图载入中…</span></div></div>
+        <div class="map-zoom">
+          <button onclick="mapZoom(1.25)" title="放大" aria-label="放大地图">＋</button>
+          <button onclick="mapZoom(0.8)" title="缩小" aria-label="缩小地图">－</button>
+          <button onclick="mapZoom(0,true)" title="适应宽度" aria-label="地图适应宽度">⤢</button>
+        </div>
+      </div>
+      <div class="map-legend">按干员所属势力分组，不是按出身地 · 一个六边形 = 一名已实装六星 · 程序化示意（非官方测绘）</div>
+      <div class="region-detail" id="region-detail"></div>
+    </div>
+
+    <div class="panel-foot">
+      <span class="barcode"></span>
+      <span>统计口径见上方折叠 · 数据仅本机</span>
+      <span class="r mono" id="panel-foot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 右下双 FAB -->
+<div class="fabs">
+  <button class="fab" id="fab-top" title="回到顶部" aria-label="回到顶部">↑</button>
+  <button class="fab primary" id="fab-share" title="分享海报" aria-label="分享海报">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 8.5L12 3.5l5 5"/><path d="M4.5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+  </button>
+</div>
+
+<!-- 海报/报告预览弹层 -->
+<div class="modal" id="modal-viewer" role="dialog" aria-modal="true">
+  <div class="modal-box report-viewer">
+    <div class="modal-h"><span id="viewer-title">预览</span>
+      <a class="btn" style="margin-left:auto;text-decoration:none;font-size:12px;padding:3px 10px" id="viewer-open" download>下载</a>
+      <button class="mx" style="margin-left:8px" onclick="closeModal()" aria-label="关闭">✕</button></div>
+    <div class="modal-b" id="viewer-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js?v=0.4.6"></script>
+</body>
+</html>
