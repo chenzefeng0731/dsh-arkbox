@@ -1,0 +1,127 @@
+{
+  "source": "arknights-arkbox",
+  "source_commit": "c170d2304c4e4c7a1de8aa36d8998e36c5e55203",
+  "synced_at": "2026-12-27T13:49:51+08:00",
+  "files": [
+    {
+      "path": "assets/terra_silhouette.paths",
+      "sha256": "ce767e555d8c0a3c8e2a6fa79e2706434e6932a7475b5303e0b356e362ae8d0d",
+      "bytes": 12889
+    },
+    {
+      "path": "scripts/ark_archive.py",
+      "sha256": "99a31ecbbe10b87d13b3a2d7a023b1b3be9b4ee2a68587a10f02e6af5aeb5f78",
+      "bytes": 6880
+    },
+    {
+      "path": "scripts/ark_archive_html.py",
+      "sha256": "37b7d472bd305ffa92c19963a6143a970cfbbd7e31463ba17f62f4501b5de914",
+      "bytes": 74708
+    },
+    {
+      "path": "scripts/ark_avatars.py",
+      "sha256": "90bdd538019cb6a2fd43c8f10a41b6cd79381abad84bfbccba3952d3520a3f98",
+      "bytes": 3684
+    },
+    {
+      "path": "scripts/ark_box.py",
+      "sha256": "bd69e6e846e9d88d32b3856efbe1db4e5ed640e6740a068f19d0b193b2fd0790",
+      "bytes": 13713
+    },
+    {
+      "path": "scripts/ark_doctor.py",
+      "sha256": "73438a705127684f8831ecf16c06b46ae5dcb61ee97dc12e2b7e398936fbb2dd",
+      "bytes": 2072
+    },
+    {
+      "path": "scripts/ark_domains.py",
+      "sha256": "ad7223b8140df5e8f458480a64f534fd08ebe1fce320447cb7cd2a8ee6a9662e",
+      "bytes": 5741
+    },
+    {
+      "path": "scripts/ark_gacha.py",
+      "sha256": "c61d00f0e18572b1a02d3b9afdc0adea16eb6e551dc9159de18c7590d9de48b4",
+      "bytes": 36266
+    },
+    {
+      "path": "scripts/ark_meta.py",
+      "sha256": "5cfc495604272834a268497e47aa2272e3dbec911963e7f1117fcf81aac3e37d",
+      "bytes": 6984
+    },
+    {
+      "path": "scripts/ark_odds.py",
+      "sha256": "3ab1d1f37685851d2f5fd6a97dbb90c990e0ccefb6959da86d575a3883af06c0",
+      "bytes": 6431
+    },
+    {
+      "path": "scripts/ark_pools.py",
+      "sha256": "bf5e5f62cb78e3ff5782c6803e9ce97d6ec7514f9b158c2084902253e501d1c8",
+      "bytes": 11393
+    },
+    {
+      "path": "scripts/ark_poster.py",
+      "sha256": "c9e7883d618a42d8e47d43a8d67de1fac5f3981ef17d07918e8a690356529349",
+      "bytes": 19788
+    },
+    {
+      "path": "scripts/ark_poster_terra.py",
+      "sha256": "29b032201faa50061265f95179712e87da2f4bffc7e88fd2ed1da4368278764d",
+      "bytes": 12477
+    },
+    {
+      "path": "scripts/ark_poster_v2.py",
+      "sha256": "f08f6093f812a04e0f5cd371f304a4ff77192d0638daf4ec02a617e24e205f26",
+      "bytes": 28819
+    },
+    {
+      "path": "scripts/ark_poster_v3.py",
+      "sha256": "eded4dbd7105570917a8cf38d90a73f923d86c2bd08ac3d1201bbbdca5e37eee",
+      "bytes": 24850
+    },
+    {
+      "path": "scripts/ark_poster_v4.py",
+      "sha256": "f6bac7f748a24d3309839d7f0848ab48b4a1dc8a9eaca4a7d53dae4bbd89b67b",
+      "bytes": 31315
+    },
+    {
+      "path": "scripts/ark_profile.py",
+      "sha256": "4ba730fe2fc2a4b3313ba2a6720ce2dbcdb8e39966cf4437c35e27cd22f2c78e",
+      "bytes": 964
+    },
+    {
+      "path": "scripts/ark_qr.py",
+      "sha256": "9ddfc64c46081b820bf18ee2bb66ef92751d8dd3a918b26af82986cdc0df55b8",
+      "bytes": 12938
+    },
+    {
+      "path": "scripts/ark_report.py",
+      "sha256": "03bee43e584fef049047bf2e0715a1fe6ac5a143da911ccd8cfec0254c30d8db",
+      "bytes": 43796
+    },
+    {
+      "path": "scripts/ark_report_html.py",
+      "sha256": "c85fb9fc95970a0ac2e556165096d7d722914e75d98c0941ab2025e3d2478075",
+      "bytes": 34124
+    },
+    {
+      "path": "scripts/ark_site.py",
+      "sha256": "bed08723b933bf10d523a74cc8ab112d75f65f4479db83d23e30aac04b97b95d",
+      "bytes": 4108
+    },
+    {
+      "path": "scripts/ark_terra.py",
+      "sha256": "e8ed059b2f1e677d7f9b222b84a53895ef81592b468362b7ad4acec26f306a0f",
+      "bytes": 14304
+    },
+    {
+      "path": "scripts/selftest.py",
+      "sha256": "b8008c070b7be43846421180baa655e7d774762ead2ad868e770c41a5f1e7fa2",
+      "bytes": 38693
+    },
+    {
+      "path": "scripts/skland_core.py",
+      "sha256": "2f4f05ee3ac7e5488d45a1896a75c9ddda5e378a973e4881250f6dde0884102c",
+      "bytes": 27247
+    }
+  ]
+}
