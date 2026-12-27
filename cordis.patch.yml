@@ -1,0 +1,5 @@
+# ArkBox：Host 半边（三工具 + 面板 JSON API + 报告伺服 + 口径注入）。
+# 浏览器半边由 package.json 的 dsh.client 声明加载。
+- insert:
+    - id: arkbox
+      name: 'dsh-arkbox'
