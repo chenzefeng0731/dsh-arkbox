@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ArkBox",
+    "detail": "docs/DETAIL.md",
+    "description": "Arknights gacha archive: authorize via Skland QR sign-in, archive official gacha records locally, compute per-pool 6★ intervals, current pity and theoretical percentile, and render industrial-style poster PNGs and self-contained HTML reports with the Terra Codex.\n\nUsage: open \"ArkBox\" in the left sidebar, scan the QR code with the Skland app, then click \"刷新数据\" (Refresh); or ask in chat: \"用 arkbox 同步我的寻访档案\" (sync) / \"用 arkbox 出一张海报\" (poster, themes A/B).\n\nRequirements & limits: CN official server only (Bilibili/global servers are not queryable); requires local Python 3.9+; poster PNG requires local Chrome/Edge/Chromium (falls back to HTML otherwise); pool/operator metadata comes from public PRTS/GitHub mirrors and degrades gracefully to \"待核\" when unreachable.\n\nPrivacy: read-only official APIs; credentials and gacha archives stay in ~/.arkbox/ on this machine (mode 600) and are never sent to any panel route; shared posters/HTML never include your UID. Disabling or uninstalling the plugin keeps your local archives and generated works."
+  }
+}
